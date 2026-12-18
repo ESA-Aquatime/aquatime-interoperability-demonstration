@@ -1,0 +1,11 @@
+project:
+  type: default
+  render:
+    - software_products/aquaphyto.qmd
+    - software_products/pftnc.qmd
+
+format:
+  ipynb: default
+
+execute:
+  enabled: false
