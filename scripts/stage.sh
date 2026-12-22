@@ -85,5 +85,6 @@ if [[ ${1:-" "} == "clean" ]]; then
 else
     stage_aquaphyto latest #v1.0.0
     #stage_pftnc latest # v1.0.0
+    stage_docker_images
 fi
 
