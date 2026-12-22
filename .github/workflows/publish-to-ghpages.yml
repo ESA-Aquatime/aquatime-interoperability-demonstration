@@ -43,7 +43,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: technical-note
-          path: _site_multi/Heatwise-interoperability-demonstration.pdf
+          path: _site_multi/Aquatime-interoperability-demonstration.pdf
           overwrite: true
           archive: false
           if-no-files-found: warn

@@ -15,18 +15,20 @@ stage_aquaphyto() {
     local VERSION=${1:-latest}
     local ID=aquaphyto
     local REPO_BASE=$SOFTWARE_PATH/$ID
-    # TODO for testing, set download base to a raw link on main (while there is no release)
     local REMOTE_BASE=git@github.com:ESA-Aquatime/aquaphyto.git
     if [[ $VERSION = "latest" ]] then
         local DOWNLOAD_BASE="$REMOTE_BASE/releases/latest/download"
     else
         local DOWNLOAD_BASE="$REMOTE_BASE/releases/download/${VERSION}"
     fi
+    # TODO for testing, set download base to a raw link on main (while there is no release)
+    DOWNLOAD_BASE=https://raw.githubusercontent.com/ESA-Aquatime/aquaphyto/refs/heads/main/eoap
 
     mkdir -p $INPUTS_PATH/$ID
 
     # fetch inputs from repo
-    sparse_checkout "$REMOTE_BASE.git" "$GIT_REF" "$INPUTS_PATH/$ID" eoap/input
+    sparse_checkout "$REMOTE_BASE" "$GIT_REF" "$REPO_BASE" eoap/input/
+    cp -r "$REPO_BASE/eoap/input/"* "$INPUTS_PATH/$ID"
 
     # cwl
     (cd $CWL_PATH && fetch "$DOWNLOAD_BASE/aquaphyto-detect.cwl")

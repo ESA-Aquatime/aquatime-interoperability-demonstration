@@ -32,11 +32,11 @@ Set environment variables to software, cwl documents, inputs and outputs.
 ```{bash}
 set -o pipefail
 set -x
-SOFTWARE_ROOT="$PIXI_PROJECT_ROOT"/software/lstm-wp3-products/products/hotspots
+SOFTWARE_ROOT="$PIXI_PROJECT_ROOT"/software/aquaphyto
 CWL_PATH="$PIXI_PROJECT_ROOT"/application-packages/aquaphyto-detect.cwl
-INPUT_PATH="$PIXI_PROJECT_ROOT"/inputs/hotspots
+INPUT_PATH="$PIXI_PROJECT_ROOT"/inputs/aquaphyto
 
-DOCKER_IMAGE_ID=ghcr.io/esa-aquatime/aquaphyto:1.0.0
+DOCKER_IMAGE_ID=ghcr.io/esa-aquatime/aquaphyto-detect:latest
 OUTPUT_PATH="$PIXI_PROJECT_ROOT"/outputs/aquaphyto
 
 ls -ltrAh --color=never "$SOFTWARE_ROOT"
@@ -59,13 +59,22 @@ We can run the (dockerized) software directly, without using the CWL machinery w
 mkdir -p "$OUTPUT_PATH"
 docker run --rm \
     --user "$(id -u):$(id -g)" \
-    --workdir=/home/mambauser/wd \
-    -v $SOFTWARE_ROOT/data:/home/mambauser/data \
-    -v $SOFTWARE_ROOT/inputs:/home/mambauser/wd/inputs \
-    -v "$OUTPUT_PATH":/home/mambauser/wd/output \
-    $DOCKER_IMAGE_ID \
-    --savename hotspots.tif \
+    --workdir /home/mambauser/wd \
+    --env HOME=/home/mambauser/wd \
+    --volume "$INPUT_PATH/:/home/mambauser/input/:ro" \
+    --volume "$OUTPUT_PATH:/home/mambauser/wd" \
+    "$DOCKER_IMAGE_ID" \
+    --batch \
+    --eoap \
+    --asset-key spectra \
+    --cyano-smooth-fwhm 10.0 \
+    --detection cyano \
+    --noon-max-offset-hours 3.0 \
+    --sensor hypstar \
+    --savename aquaphyto_detect.csv \
+    --spectra-input /home/mambauser/input/vortsjarv_hypstar \
     || { FAIL_REQ_1=1; FAIL_REQ_2=1; }
+
 
 ls -ltrAh --color=never $OUTPUT_PATH
 ```
@@ -114,9 +123,10 @@ The EOAP can be executed from its CWL description with `cwltool`.
 cwltool \
     --disable-color \
     --outdir "$OUTPUT_PATH/cwlruns" \
-    "$CWL_PATH"#hotspot_detection \
-    \
-    --lst $INPUT_PATH/lst \
+    "$CWL_PATH"#aquaphyto-detect \
+    --detection cyano \
+    --sensor hypstar \
+    --spectra_input $INPUT_PATH/vortsjarv_hypstar \
     || FAIL_REQ_7=1
 ```
 
@@ -140,19 +150,13 @@ echo "Path to last cwl run: $CWLRUN_PATH"
 tree -n $CWLRUN_PATH || :
 ```
 
+    #columns = ['time', 'site', 'diatoms_ug_per_l_pred', 'cyanobacterial_ug_per_l_pred', 'others_ug_per_l_pred']; \
 ```{bash}
-python -c "import xarray as xr; \
-    import matplotlib.pyplot as plt; \
-    ds = xr.open_zarr(\"$CWLRUN_PATH/hw_lst_clusters/hw_lst_clusters.zarr\"); \
-    fig, ax = plt.subplots(1, 1); \
-    ds['lst_hotspots'].plot(ax=ax, cmap='Reds', add_colorbar=False); \
-    ds['lst_coldspots'].plot(ax=ax, cmap='Blues', add_colorbar=False); \
-    ax.set_title('Hot- and Coldspots'); \
-    ax.set_aspect(1); \
-    plt.savefig('lst_hotcoldspots.png')" || :
+python -c "import pandas as pd; \
+    df = pd.read_csv(\"$OUTPUT_PATH/aquaphyto_detect/aquaphyto_detect.csv\"); \
+    print(df[['date', 'site', 'lon', 'lat', 'n_spectra', 'D2_620', 'D2_620_noise', 'CY_CLASS']].head()); \
+   || :
 ```
-
-![LST Hot-(red) and Coldspots (blue)](lst_hotcoldspots.png)
 
 
 ## STAC input / output
@@ -184,7 +188,7 @@ Using the recursive validation, both the catalog and item are confirmed to be va
 The EOAP best practice mandates that the item contains at least `geometry, bbox` and `datetime` keys.
 
 ```{bash}
-extract-output-keys-from-stac-item.sh $CWLRUN_PATH/hw_lst_clusters/hw_lst_clusters.json || FAIL_REQ_6=1
+extract-output-keys-from-stac-item.sh $CWLRUN_PATH/aquaphyto_detect/aquaphyto_detect.json || FAIL_REQ_6=1
 ```
 
 
