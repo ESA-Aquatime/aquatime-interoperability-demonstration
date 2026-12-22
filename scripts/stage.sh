@@ -15,7 +15,7 @@ stage_aquaphyto() {
     local VERSION=${1:-latest}
     local ID=aquaphyto
     local REPO_BASE=$SOFTWARE_PATH/$ID
-    local REMOTE_BASE=git@github.com:ESA-Aquatime/aquaphyto.git
+    local REMOTE_BASE=https://github.com/ESA-Heatwise/heatwise-interoperability-demonstration
     if [[ $VERSION = "latest" ]] then
         local DOWNLOAD_BASE="$REMOTE_BASE/releases/latest/download"
     else
@@ -27,7 +27,7 @@ stage_aquaphyto() {
     mkdir -p $INPUTS_PATH/$ID
 
     # fetch inputs from repo
-    sparse_checkout "$REMOTE_BASE" "$GIT_REF" "$REPO_BASE" eoap/input/
+    sparse_checkout "$REMOTE_BASE.git" "$GIT_REF" "$REPO_BASE" eoap/input/
     cp -r "$REPO_BASE/eoap/input/"* "$INPUTS_PATH/$ID"
 
     # cwl
