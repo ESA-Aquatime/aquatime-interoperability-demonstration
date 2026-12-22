@@ -150,13 +150,11 @@ echo "Path to last cwl run: $CWLRUN_PATH"
 tree -n $CWLRUN_PATH || :
 ```
 
+    #columns = ['time', 'site', 'diatoms_ug_per_l_pred', 'cyanobacterial_ug_per_l_pred', 'others_ug_per_l_pred']; \
 ```{bash}
 python -c "import pandas as pd; \
-    df = pd.read_csv(\"$OUTPUT_PATH/aquaphyto_detect/aquaphyto_detect.csv\"); #\
-    #columns = ['time', 'site', 'diatoms_ug_per_l_pred', 'cyanobacterial_ug_per_l_pred', 'others_ug_per_l_pred']; \
-    df_formatted = df.T.reset_index(); \
-    df_formatted.columns = ['Variable', 'Value']; \
-    print(df_formatted);" \
+    df = pd.read_csv(\"$OUTPUT_PATH/aquaphyto_detect/aquaphyto_detect.csv\"); \
+    print(df[['date', 'site', 'lon', 'lat', 'n_spectra', 'D2_620', 'D2_620_noise', 'CY_CLASS']].head()); \
    || :
 ```
 
