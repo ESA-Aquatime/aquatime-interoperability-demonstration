@@ -14,7 +14,7 @@ book:
       chapters:
       - href: software_products/aquaphyto.qmd
         text: Aquaphyto
-      - href: software_products/pftnc.qmd
-        text: PFTNC
+      #- href: software_products/pftnc.qmd
+      #  text: PFTNC
     - href: conclusion.qmd
 
