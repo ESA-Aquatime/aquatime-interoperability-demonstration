@@ -15,7 +15,7 @@ stage_aquaphyto() {
     local VERSION=${1:-latest}
     local ID=aquaphyto
     local REPO_BASE=$SOFTWARE_PATH/$ID
-    local REMOTE_BASE=https://github.com/ESA-Heatwise/heatwise-interoperability-demonstration
+    local REMOTE_BASE=https://github.com/ESA-Aquatime/aquaphyto
     if [[ $VERSION = "latest" ]] then
         local DOWNLOAD_BASE="$REMOTE_BASE/releases/latest/download"
     else
