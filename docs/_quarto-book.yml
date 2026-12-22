@@ -2,7 +2,7 @@ project:
   type: book
 
 book:
-  title: "Heatwise interoperability demonstration"
+  title: Aquatime interoperability demonstration"
   author: "Hannes Neuschmidt (Brockmann Consult GmbH)"
   date: 2026-12-18
   chapters:

@@ -21,7 +21,7 @@ The following EOAPs have been created in the context of AQUATIME:
 
 | Number| Name | Description | Source Code |
 |------:|:-----|:------------|:------------|
-| 1     | Aquaphyto | AQUAPHYTO provides algorithms to detect phytoplankton groups from hyperspectral water-reflectance time series acquired by autonomous radiometers (PANTHYR, Hypstar, WISP) or simulated for the CHIME mission. | <https://github.com/ESA-Heatwise/lstm-wp3-products/tree/main/products/hotspots>|
+| 1     | Aquaphyto | AQUAPHYTO provides algorithms to detect phytoplankton groups from hyperspectral water-reflectance time series acquired by autonomous radiometers (PANTHYR, Hypstar, WISP) or simulated for the CHIME mission. | <https://github.com/ESA-Aquatime/aquaphyto>|
 | 2     | PFTNC | Phytoplankton Functional Types Now-casting | <https://github.com/ESA-Aquatime/aquatime-pftnc> |
 
 : Earth Observation Application Packages produced by AQUATIME {#tbl-software-products}

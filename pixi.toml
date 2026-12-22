@@ -1,7 +1,7 @@
 [workspace]
 authors = ["Hannes Neuschmidt <hannes.neuschmidt@brockmann-consult.de>"]
 channels = ["conda-forge"]
-name = "heatwise-interoperability-demonstration"
+name = "aquatime-interoperability-demonstration"
 platforms = ["linux-64"]
 version = "0.1.0"
 

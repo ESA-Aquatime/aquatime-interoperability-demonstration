@@ -25,7 +25,7 @@ The following conformance classes are left out, as they pose requirements to the
 
 The numbering, naming and requirements are reproduced verbatim from the [OGC Best Practice Document](http://www.opengis.net/doc/BP/eoap/1.0) which is the authoritative source in case of any discrepancies with this document.
 
-In the following, the applicable requirements are stated with a short description how adherence to each requirement is demonstrated for the Heatwise EOAPs.
+In the following, the applicable requirements are stated with a short description how adherence to each requirement is demonstrated for the Aquatime EOAPs.
 For a description of the tools referenced in the demonstration, see @tbl-tools.
 
 ## Requirement 1: req/app/cmd-line

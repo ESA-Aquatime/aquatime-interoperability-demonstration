@@ -1,6 +1,6 @@
 # Conclusion {#sec-conclusion}
 
-This technical note has demonstrated adherence to the [OGC Best Practice for Earth Observation Application Package](http://www.opengis.net/doc/BP/eoap/1.0) (EOAP) for the software products of HEATWISE.
+This technical note has demonstrated adherence to the [OGC Best Practice for Earth Observation Application Package](http://www.opengis.net/doc/BP/eoap/1.0) (EOAP) for the software products of AQUATIME.
 
 All software products, listed in table @tbl-software-products, are shown to comply with the best practice. Four of the EOAPs have been generated from Jupyter Notebooks using [`xcengine`](https://github.com/xcube-dev/xcengine):
 
@@ -9,15 +9,9 @@ All software products, listed in table @tbl-software-products, are shown to comp
 1. Combined Hotspots and Urban Materials
 1. PFTNC
 
-The source notebooks are available in the respective Github repositories in the [ESA-Heatwise Github Organization](https://github.com/orgs/ESA-Heatwise/repositories). The remaining EOAPs were developed independently.
+The source notebooks are available in the respective Github repositories in the [ESA-Aquatime Github Organization](https://github.com/orgs/ESA-Aquatime/repositories). The remaining EOAPs were developed independently.
 
-Almost all Heatwise EOAPs follow the same structure of a command-line software wrapped in a single CWL `CommandLineTool` which is called by the main CWL `Workflow`. The demonstration has been developed with this structure in mind. One call to the command line software is equivalent to the execution as an EOAP. The exception is the LCZ pipeline, which combines multiple software components in each with their own `CommandLineTool`. The components themselves are separately available as EOAPs:
-
-1. HSI + LST preprocessing
-1. Patch extraction
-1. LCZ classification
-
-Therefore, the parts of the demonstration that would be duplicated with other EOAPs have been skipped for the full pipeline.
+All Aquatime EOAPs follow the same structure of a command-line software wrapped in a single CWL `CommandLineTool` which is called by the main CWL `Workflow`. The demonstration has been developed with this structure in mind. One call to the command line software is equivalent to the execution as an EOAP. 
 
 
 ## Methodological limitations
